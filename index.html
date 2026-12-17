@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Чжан Лунцян">
+<title>Год на журфаке: как устроена магистратура факультета журналистики БГУ</title>
+<style>
+  :root{
+    --paper:#f5f1e8;
+    --ink:#1b1b1b;
+    --muted:#6a6558;
+    --accent:#b23a2b;
+    --navy:#16283f;
+    --gold:#c9a227;
+    --line:#ddd5c4;
+    --card:#fffdf7;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"PT Serif","Georgia","Noto Serif",serif;
+    font-size:19px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(178,58,43,.35)}
+  a:hover{border-bottom-color:var(--accent)}
+
+  /* progress + top bar */
+  .progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:100;transition:width .1s linear}
+  .topbar{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 20px;background:rgba(245,241,232,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:90;font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:13px;letter-spacing:.04em}
+  .topbar .brand{font-weight:700;text-transform:uppercase;color:var(--navy)}
+  .topbar nav a{margin-left:18px;color:var(--muted);border:none}
+  .topbar nav a:hover{color:var(--accent)}
+  @media (max-width:760px){.topbar nav{display:none}}
+
+  /* hero */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+    background:
+      radial-gradient(60% 70% at 85% 15%, rgba(201,162,39,.28), transparent 60%),
+      radial-gradient(50% 60% at 10% 90%, rgba(178,58,43,.25), transparent 60%),
+      linear-gradient(160deg,#10213a 0%,#1b3556 55%,#2c4a6e 100%);
+    color:#f6f1e3;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:46px 46px;mask-image:radial-gradient(80% 80% at 50% 50%, #000 20%, transparent 100%);
+  }
+  .hero-inner{position:relative;max-width:1080px;margin:0 auto;padding:120px 28px 70px}
+  .kicker{font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#e7c86a}
+  h1{font-size:clamp(36px,5.3vw,66px);line-height:1.06;margin:.35em 0 .3em;font-weight:700;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:#e7c86a}
+  .hero .lead{font-size:clamp(18px,2.2vw,25px);line-height:1.45;max-width:780px;color:#e8e2d2;margin:0 0 42px}
+  .byline{display:flex;align-items:center;gap:16px}
+  .avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#e7c86a;color:#16283f;font-family:"Inter",Arial,sans-serif;font-weight:800;font-size:18px}
+  .byline b{display:block;font-size:17px}
+  .byline span{font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:13px;color:#bfc7d4}
+  .hero-meta{margin-top:36px;font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9fb0c6}
+  .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:"Inter",Arial,sans-serif;font-size:11px;letter-spacing:.2em;color:#cfd6e0;text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* common */
+  main{max-width:780px;margin:0 auto;padding:0 24px 40px}
+  section{padding:70px 0 10px}
+  .sec-num{font-family:"Inter",Arial,sans-serif;font-size:12px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+  h2{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:.18em 0 .5em;letter-spacing:-.01em}
+  h3{font-size:23px;margin:1.6em 0 .4em}
+  p{margin:0 0 1.05em}
+  .drop::first-letter{float:left;font-size:74px;line-height:.8;padding:6px 10px 0 32px;color:var(--accent);font-weight:700}
+  .wide{max-width:1080px;margin:0 auto;padding:0 24px}
+  .quote{border-left:4px solid var(--gold);margin:34px 0;padding:8px 0 8px 26px;font-size:24px;line-height:1.4;font-style:italic;color:#2d3b4d}
+  .quote cite{display:block;font-style:normal;font-family:"Inter",Arial,sans-serif;font-size:13px;color:var(--muted);margin-top:10px;letter-spacing:.03em}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .rv.on{opacity:1;transform:none}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 18px}
+  .stat b{display:block;font-size:40px;line-height:1;color:var(--navy)}
+  .stat span{display:block;font-family:"Inter",Arial,sans-serif;font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:10px}
+  @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* cards for disciplines */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;position:relative;transition:transform .25s ease, box-shadow .25s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(22,40,63,.09)}
+  .card .tag{font-family:"Inter",Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .card h4{margin:8px 0 6px;font-size:20px;line-height:1.25}
+  .card p{font-size:15.5px;color:#4a4a44;margin:0;line-height:1.5}
+
+  /* timeline */
+  .tl{margin:30px 0 10px;border-left:2px solid var(--line);padding-left:24px}
+  .tl .ev{position:relative;padding-bottom:26px}
+  .tl .ev::before{content:"";position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--paper)}
+  .tl h4{margin:0 0 4px;font-size:19px}
+  .tl p{margin:0;font-size:16px;color:#4a4a44}
+  .bigline{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 4px}
+  .pill{font-family:"Inter",Arial,sans-serif;font-size:13px;background:#efe7d3;border-radius:999px;padding:7px 14px;color:#3e3a2d}
+
+  /* teachers */
+  .t-item{display:flex;justify-content:space-between;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line)}
+  .t-item b{font-size:18px}
+  .t-item span{font-family:"Inter",Arial,sans-serif;font-size:13.5px;color:var(--muted);text-align:right;flex:0 0 46%}
+  @media (max-width:640px){.t-item{flex-direction:column;gap:2px}.t-item span{text-align:left;flex:auto}}
+
+  /* checklist */
+  .check{list-style:none;padding:0;margin:22px 0}
+  .check li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:background .2s}
+  .check li .box{flex:0 0 22px;height:22px;border:2px solid var(--navy);border-radius:6px;margin-top:2px;display:grid;place-items:center;font-size:15px;color:transparent;transition:all .2s}
+  .check li.done .box{background:var(--navy);color:#fff}
+  .check li.done span{text-decoration:line-through;color:var(--muted)}
+
+  /* quiz */
+  .quiz{background:var(--navy);color:#f2ecdd;border-radius:20px;padding:34px 30px;margin:36px 0 10px}
+  .quiz h3{margin-top:0;font-size:27px}
+  .q{margin-bottom:22px}
+  .q p{font-size:18px;margin-bottom:10px;font-weight:700}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:14.5px;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#f2ecdd;padding:11px 14px;border-radius:10px;cursor:pointer;transition:all .2s}
+  .opt:hover{background:rgba(255,255,255,.16)}
+  .opt.right{background:#2e7d4f;border-color:#2e7d4f}
+  .opt.wrong{background:#8c2f25;border-color:#8c2f25}
+  .q-fb{font-family:"Inter",Arial,sans-serif;font-size:13px;color:#cfe3d4;margin-top:8px;min-height:18px}
+
+  /* sources + footer */
+  .src{font-size:15px;font-family:"Inter","Segoe UI",Arial,sans-serif;line-height:1.7;color:#4a4a44}
+  .src li{margin-bottom:8px}
+  footer{margin-top:60px;border-top:3px solid var(--navy);padding:34px 24px 60px;text-align:center;font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:13px;color:var(--muted)}
+  footer b{display:block;font-size:15px;color:var(--navy);margin-bottom:6px}
+  .totop{position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:20px;border:none;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
+  .totop.show{opacity:1;pointer-events:auto}
+  .note{font-family:"Inter",Arial,sans-serif;font-size:13px;color:var(--muted);background:#efe7d3;padding:12px 16px;border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="topbar">
+  <div class="brand">БГУ · Журфак · Магистратура</div>
+  <nav>
+    <a href="#about">О программе</a>
+    <a href="#plan">Учебный план</a>
+    <a href="#format">Формат учёбы</a>
+    <a href="#practice">Практика</a>
+    <a href="#teachers">Преподаватели</a>
+    <a href="#science">Наука</a>
+    <a href="#tips">Советы</a>
+  </nav>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="kicker">Лонгрид · Магистратура · Факультет журналистики БГУ</div>
+    <h1>Год на журфаке:<br>как устроена <em>магистратура</em> факультета журналистики БГУ</h1>
+    <p class="lead">Диплом бакалавра уже на руках, а впереди — год плотной учёбы: научный семинар, мультимедийные проекты, диссертация. Рассказываю, что представляет собой магистратура «Новых медиа» и с чего начинается первая сессия.</p>
+    <div class="byline">
+      <div class="avatar">ЧЛ</div>
+      <div><b>Автор: Чжан Лунцян</b><span>магистрант факультета журналистики БГУ</span></div>
+    </div>
+    <div class="hero-meta">Время чтения: 7 минут · 9 разделов</div>
+  </div>
+  <div class="scroll-cue">Листайте вниз ↓</div>
+</header>
+
+<main>
+
+  <section id="about">
+    <div class="rv">
+      <div class="sec-num">01 · Вступление</div>
+      <h2>Магистратура в двух словах</h2>
+      <p class="drop">Магистратура — вторая ступень высшего образования. В отличие от бакалавриата, здесь за один год нужно не просто пройти набор дисциплин, а провести собственное исследование, пройти научный семинар и защитить диссертацию. И всё это — параллельно с практикой в мультимедийной журналистике.</p>
+      <p>На факультете журналистики БГУ обучение ведётся по специальности <b>7-06-0321-01 «Журналистика»</b>, квалификация — магистр. У программы две профилизации: «Журналистика и медиатехнологии» и «Новые медиа». Есть и направление «Коммуникации» — с профилизацией «Государственные и корпоративные коммуникации».</p>
+      <p>Очная форма обучения длится <b>один год</b>, язык обучения — русский и английский. После защиты диссертации выпускнику присваивается академическая степень <b>магистра филологических наук</b>.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b>1</b><span>год длится очная магистратура</span></div>
+      <div class="stat"><b>2</b><span>профилизации: «Журналистика и медиатехнологии», «Новые медиа»</span></div>
+      <div class="stat"><b>8</b><span>дисциплин в первом семестре</span></div>
+      <div class="stat"><b>6</b><span>зачётных единиц — трудоёмкость научно-исследовательского семинара</span></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="rv">
+      <div class="sec-num">02 · Зачем</div>
+      <h2>Чему учат «Новые медиа»</h2>
+      <p>Профилизация «Новые медиа» описывается на сайте БГУ как программа для «современно мыслящих специалистов», которые сочетают креативную подготовку журналиста с цифровыми технологиями и умением исследовать медиатренды. Ключевая особенность — соединение теории и практики: создание контента для традиционных и онлайн-СМИ, исследовательские навыки и запуск инновационных медиапроектов.</p>
+      <p>Помимо преподавателей факультета, занятия ведут специалисты-практики, опытные журналисты и медиаэксперты. Практическая часть обучения включает творческие проекты на учебной базе факультета и изучение инновационной практики в редакциях ведущих СМИ Беларуси — газетах, журналах, информационных агентствах, теле- и радиокомпаниях, интернет-ресурсах.</p>
+      <div class="quote">
+        «Учебная дисциплина „Научно-исследовательский семинар“ является значимым элементом подготовки магистров по данной специальности, так как включает в себя теоретические и практические основы научной деятельности».
+        <cite>Из учебной программы дисциплины «Научно-исследовательский семинар»</cite>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="rv">
+      <div class="sec-num">03 · Учебный план</div>
+      <h2>Что изучают в первом семестре</h2>
+      <p>У магистранта первого курса — восемь дисциплин. Каждая из них смотрит на журналистику с собственной стороны: от методологии науки до информационного права.</p>
+    </div>
+    <div class="grid">
+      <div class="card rv"><div class="tag">Исследования</div><h4>Научно-исследовательский семинар</h4><p>Четыре раздела — от научного познания до популяризации науки. Магистранты обсуждают методологию, структуру научного знания, онлайн-коммуникации и готовят собственные научные тексты.</p></div>
+      <div class="card rv"><div class="tag">Мультимедиа</div><h4>Мультимедийные технологии в СМИ</h4><p>Дата-журналистика, подкастинг, лонгриды, мультимедийные презентации, сторис и короткие видео. Лекции, практические задания и тесты на портале.</p></div>
+      <div class="card rv"><div class="tag">Аналитика</div><h4>Информационно-аналитическая работа</h4><p>Работа с источниками, подготовка докладов и аналитических материалов, SWOT-анализ СМИ и итоговый проект.</p></div>
+      <div class="card rv"><div class="tag">Политика</div><h4>Государственная информационная политика</h4><p>Семь тем и семь практических заданий: от основ информационной политики до работы с медиасредой.</p></div>
+      <div class="card rv"><div class="tag">Этика</div><h4>Аксиология и деонтология журналистики</h4><p>Ценности и долженствование в профессии, разговор об ответственности журналиста и этических дилеммах.</p></div>
+      <div class="card rv"><div class="tag">Теория</div><h4>Современные концепции медиа и массовых коммуникаций</h4><p>Ключевые концепции медиа и массовых коммуникаций: как меняется теория, когда меняются медиа.</p></div>
+      <div class="card rv"><div class="tag">Тексты</div><h4>Эволюция жанров журналистских текстов</h4><p>Как жанры меняются в онлайн-среде: от новости до лонгрида; разбор мультимедийных проектов и понятий жанровой теории.</p></div>
+      <div class="card rv"><div class="tag">Право</div><h4>Информационное право</h4><p>Право на информацию, информационная безопасность, правовое регулирование интернета, реклама и ответственность СМИ.</p></div>
+    </div>
+  </section>
+
+  <section id="format">
+    <div class="rv">
+      <div class="sec-num">04 · Формат</div>
+      <h2>Портал, ДОТ и зачёт</h2>
+      <p>Учёба опирается на образовательный портал факультета журналистики БГУ (edujourn.bsu.by), построенный на системе Moodle. В каждом курсе — тематический план, лекции, практические задания, форумы, тесты и расписание. Это рабочая площадка: здесь сдают работы и видят оценки.</p>
+      <p>Учиться помогают дистанционные образовательные технологии (ДОТ): часть занятий и консультаций проходит в сети. Например, у научно-исследовательского семинара часть практических часов идёт в формате ДОТ.</p>
+    </div>
+    <div class="rv">
+      <div class="tl">
+        <div class="ev"><h4>1-й семестр — 108 часов</h4><p>Из них практические занятия — 34 часа: 18 аудиторных и 16 с применением ДОТ.</p></div>
+        <div class="ev"><h4>2-й семестр — 90 часов</h4><p>Практические занятия — 30 часов: 14 аудиторных и 16 с применением ДОТ.</p></div>
+        <div class="ev"><h4>Итого — 6 зачётных единиц</h4><p>Форма промежуточной аттестации — зачёт.</p></div>
+      </div>
+      <div class="bigline">
+        <span class="pill">Научно-исследовательский семинар</span>
+        <span class="pill">1-й и 2-й семестры</span>
+        <span class="pill">Модуль «Методология исследований журналистики»</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <div class="rv">
+      <div class="sec-num">05 · Практика</div>
+      <h2>Не только лекции: что делают магистранты</h2>
+      <p>Каждая тема курса «Мультимедийные технологии в СМИ» заканчивается практическим заданием. Вот несколько примеров — по названиям заданий на портале.</p>
+    </div>
+    <div class="grid">
+      <div class="card rv"><div class="tag">Практическое № 8</div><h4>Специалист дата-проектов</h4><p>Разобрать существующий дата-проект мирового издания по шаблону: назвать проект и издание, выделить достоинства и недостатки, предложить, как устранить минусы.</p></div>
+      <div class="card rv"><div class="tag">Практическое № 11</div><h4>Создание лонгрида</h4><p>Собственный лонгрид на тему «Обучение в магистратуре на факультете журналистики БГУ» на веб-платформе (tilda.cc, readymag.com и др.) — с указанием авторов.</p></div>
+      <div class="card rv"><div class="tag">Практическое № 14</div><h4>Мультимедийная презентация</h4><p>Веб-презентация не менее чем из пяти слайдов по любой журналистской статье; в ответ прикрепляется ссылка на готовую работу.</p></div>
+      <div class="card rv"><div class="tag">Практическое № 17</div><h4>Сценарий вовлекающих сторис</h4><p>Сценарий исчезающих историй для своего аккаунта, где зритель не просто смотрит, а действует: голосует, отвечает на вопрос, пишет в личные сообщения.</p></div>
+      <div class="card rv"><div class="tag">Практические № 20–22</div><h4>Короткие видео</h4><p>Требования к коротким видео, сценарий ролика (например, о жизни иностранных студентов в Беларуси) и монтаж видео для социальных сетей.</p></div>
+      <div class="card rv"><div class="tag">Тесты</div><h4>Проверка теории</h4><p>После лекций — онлайн-тесты: по основным понятиям мультимедийных технологий и по теме создания лонгридов.</p></div>
+    </div>
+  </section>
+
+  <section id="teachers">
+    <div class="rv">
+      <div class="sec-num">06 · Команда</div>
+      <h2>Преподаватели</h2>
+      <p>В описании курса «Мультимедийные технологии в СМИ» Ольга Николаевна Касперович-Рынкевич обращается к магистрантам: «Здесь я размещаю для вас материалы лекций и задания для семинаров. Часть лекционных материалов будет размещена в формате аудио-записей, часть — в формате презентаций и ссылок на полезный материал».</p>
+    </div>
+    <div class="rv">
+      <div class="t-item"><b>Касперович-Рынкевич Ольга Николаевна</b><span>Мультимедийные технологии в СМИ</span></div>
+      <div class="t-item"><b>Королев Игорь Александрович</b><span>Научно-исследовательский семинар, информационно-аналитическая работа</span></div>
+      <div class="t-item"><b>Вальковский Михаил Александрович</b><span>Современные концепции медиа и массовых коммуникаций</span></div>
+      <div class="t-item"><b>Федотова Наталья Александровна</b><span>Эволюция жанров журналистских текстов</span></div>
+      <div class="t-item"><b>Подоляк Татьяна Владимировна</b><span>Аксиология и деонтология журналистики</span></div>
+      <div class="t-item"><b>Воробьев Василий Петрович, Пулинович Антонина Михайловна</b><span>Государственная информационная политика</span></div>
+      <div class="t-item"><b>Перепелица Елена Васильевна</b><span>Информационное право</span></div>
+    </div>
+  </section>
+
+  <section id="science">
+    <div class="rv">
+      <div class="sec-num">07 · Наука</div>
+      <h2>От семинара — к диссертации</h2>
+      <p>Научно-исследовательский семинар — ось всего учебного года. Его программа охватывает четыре раздела: научно-исследовательскую деятельность и её методологию, инновационное развитие общества и информационное обеспечение науки, репрезентацию научных результатов и научную коммуникацию вне профессионального сообщества.</p>
+      <p>На семинаре магистранты обсуждают структуру научного знания, учатся применять общенаучные и частнонаучные методы, работать с источниками, готовить публикации и выступать на научных мероприятиях. Среди рекомендуемых методов обучения — учебная дискуссия, кейс-метод, метод проектов.</p>
+      <p>Семинар изучается в первом и втором семестрах, опирается на дисциплины «Информационно-аналитическая работа» и «Государственная информационная политика» и служит базой для курсов «Проектный менеджмент в медиасфере» и «Креативные индустрии и СМИ».</p>
+      <p>Логичный финал этой работы — магистерская диссертация. Например, моя тема — «Игровой контент в китайских сетевых медиа: структура, функции, аудитория».</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="rv">
+      <div class="sec-num">08 · Личный опыт</div>
+      <h2>Мой взгляд изнутри</h2>
+      <p>Я — магистрант первого курса профилизации «Новые медиа». Первое, что стоит знать: магистратура не похожа на «пятый курс» бакалавриата. Здесь меньше готовых ответов и больше самостоятельной работы — от формулировки темы исследования до вёрстки лонгрида.</p>
+      <p>Самое непривычное для меня — научно-исследовательский семинар. Кажется, что это про теорию, но на практике именно там становится понятно, как устроена диссертация: как сузить тему, какие методы выбрать, как описать результаты и как превратить исследование в публичный текст.</p>
+      <p>А курс «Мультимедийные технологии в СМИ» — это постоянная практика. За семестр нужно разобрать чужой дата-проект, собрать собственный лонгрид, сделать веб-презентацию и написать сценарий сторис. Каждая работа — вклад в портфолио, а не «в стол».</p>
+      <p>Учёба занимает много времени, но год того стоит: к концу семестра ты уже не просто знаешь, что такое медиа, а умеешь исследовать их и делать мультимедийный продукт.</p>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="rv">
+      <div class="sec-num">09 · Советы</div>
+      <h2>Чек-лист для тех, кто выбирает магистратуру</h2>
+      <p>Нажмите на пункт, если он уже выполнен.</p>
+    </div>
+    <ul class="check" id="checklist">
+      <li><div class="box">✓</div><span>Найдите тему, которая действительно интересна: на ней держится вся диссертация.</span></li>
+      <li><div class="box">✓</div><span>Разберитесь, как устроен портал edujourn.bsu.by: там лекции, задания, дедлайны и оценки.</span></li>
+      <li><div class="box">✓</div><span>Читайте не только конспекты, но и научную литературу из списков к дисциплинам.</span></li>
+      <li><div class="box">✓</div><span>Не откладывайте практические: лонгрид, презентация и сценарий сторис — это портфолио.</span></li>
+      <li><div class="box">✓</div><span>Учите русский язык и терминологию: значительная часть лекций и литературы — на русском.</span></li>
+      <li><div class="box">✓</div><span>Планируйте время: один год очной магистратуры проходит очень быстро.</span></li>
+    </ul>
+
+    <div class="quiz rv">
+      <h3>Проверьте себя</h3>
+      <div class="q" data-correct="0">
+        <p>Сколько длится очная магистратура по журналистике в БГУ?</p>
+        <div class="opts">
+          <button class="opt">1 год</button>
+          <button class="opt">2 года</button>
+          <button class="opt">1 год и 8 месяцев</button>
+        </div>
+        <div class="q-fb"></div>
+      </div>
+      <div class="q" data-correct="2">
+        <p>Что из перечисленного — не дисциплина магистратуры?</p>
+        <div class="opts">
+          <button class="opt">Мультимедийные технологии в СМИ</button>
+          <button class="opt">Эволюция жанров журналистских текстов</button>
+          <button class="opt">Бухгалтерский учёт в медиа</button>
+        </div>
+        <div class="q-fb"></div>
+      </div>
+      <div class="q" data-correct="1">
+        <p>Как расшифровывается НИС?</p>
+        <div class="opts">
+          <button class="opt">Новый информационный сервис</button>
+          <button class="opt">Научно-исследовательский семинар</button>
+          <button class="opt">Национальный интернет-союз</button>
+        </div>
+        <div class="q-fb"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="rv">
+      <div class="sec-num">Источники</div>
+      <h2>Где это проверить</h2>
+      <ul class="src">
+        <li>Каталог учебных дисциплин факультета журналистики БГУ — <a href="https://journ.bsu.by/ob-institute/katalog-uchebnykh-distsiplin.html" target="_blank" rel="noopener">journ.bsu.by</a></li>
+        <li>Описание магистратуры «Журналистика» на сайте БГУ — <a href="https://ums.bsu.by/ru/faculty-of-journalism/journalism-masters" target="_blank" rel="noopener">ums.bsu.by</a></li>
+        <li>Образовательный портал факультета журналистики БГУ — <a href="https://edujourn.bsu.by" target="_blank" rel="noopener">edujourn.bsu.by</a></li>
+        <li>Учебная программа дисциплины «Научно-исследовательский семинар» (УД-1221м)</li>
+      </ul>
+      <p class="note">Материал подготовлен для практического задания по курсу «Мультимедийные технологии в СМИ». Автор: Чжан Лунцян.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <b>Чжан Лунцян</b>
+  магистрант факультета журналистики БГУ · профилизация «Новые медиа»<br>
+  Лонгрид подготовлен для практического задания «Создание лонгрида»
+</footer>
+
+<button class="totop" id="totop" aria-label="Наверх">↑</button>
+
+<script>
+(function(){
+  var p = document.getElementById('progress');
+  var top = document.getElementById('totop');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var y = window.scrollY || window.pageYOffset;
+    p.style.width = (h > 0 ? (y / h * 100) : 0) + '%';
+    if (y > 600) top.classList.add('show'); else top.classList.remove('show');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  // reveal
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, {threshold:0.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('on'); });
+  }
+
+  // checklist
+  document.querySelectorAll('#checklist li').forEach(function(li){
+    li.addEventListener('click', function(){ li.classList.toggle('done'); });
+  });
+
+  // quiz
+  document.querySelectorAll('.quiz .q').forEach(function(q){
+    var right = parseInt(q.getAttribute('data-correct'), 10);
+    var fb = q.querySelector('.q-fb');
+    q.querySelectorAll('.opt').forEach(function(btn, i){
+      btn.addEventListener('click', function(){
+        if (q.dataset.answered) return;
+        q.dataset.answered = '1';
+        if (i === right) {
+          btn.classList.add('right');
+          fb.textContent = 'Верно!';
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.opt')[right].classList.add('right');
+          fb.textContent = 'Не совсем. Правильный ответ подсвечен.';
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
